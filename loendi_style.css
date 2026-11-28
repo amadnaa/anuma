@@ -1,5 +1,5 @@
 body {
-    background-color: rgb(52, 52, 93);
+    background: linear-gradient(to bottom, rgb(52, 52, 93) 0%, #060120 100%);
     position: relative;
 }
 h1{
@@ -17,45 +17,56 @@ p {
     text-align: center;
 }
 
-.pealkirja_kast {
-    background-color: rgb(52, 52, 93);
-    border: 0px solid;
-    border-radius: 20px;
-    padding: 30 px;
-    max-width: 500px;
-    margin: 20px auto; 
-}
-
 .rühm_kast {
+    position: relative;
     background-color: rgb(173, 173, 232);
-    border: 1px solid;
+    border: 1px solid rgb(52, 52, 93);
     border-radius: 20px;
     padding: 30 px;
     max-width: 500px;
     margin: 20px auto;
+    z-index: 10;
 }
 
 .lumehelves {
-    position: absolute;
+    position: fixed;
+    top: -10%;
     color: snow;
     user-select: none;
     pointer-events: none;
     z-index: 1;
+    animation-name: lumesadu;
+    animation-timing-function:linear;
+    animation-iteration-count: infinite;
 }
+
+@keyframes lumesadu {
+    0% {
+       opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        top: 100vh;
+        opacity: 1;
+    }
+}
+
 
 a {
     color: rgb(23, 0, 56);
     font-size: 20px;
+    text-decoration: none;
 }
+
 
 ul {
     color: rgb(23, 0, 56);
-
 }
 
 .Tagasi_avalehele {
     background-color: rgb(173, 173, 232);
-    border: 3px solid rgb(52, 52, 93);
     border-radius: 5px;
     padding: 5px;
     max-width: 500px;
@@ -66,9 +77,13 @@ ul {
     z-index: 9999;
 }
 
+.Tagasi_avalehele:hover {
+    background-color: rgb(180, 126, 238);
+    color: snow;
+}
+
 .Testi_juurde {
     background-color: rgb(173, 173, 232);
-    border: 3px solid rgb(52, 52, 93);
     border-radius: 5px;
     padding: 5px;
     max-width: 500px;
@@ -76,6 +91,10 @@ ul {
     position: fixed;
     bottom: 0px;
     right: 20px;
-    z-index: 9999;
-    
+    z-index: 9999;   
+}
+
+.Testi_juurde:hover {
+    background-color: rgb(180, 126, 238);
+    color: snow;
 }
