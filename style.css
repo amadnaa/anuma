@@ -1,6 +1,3 @@
-<<<<<<< Updated upstream
-body {background-color: DarkSeaGreen;}
-=======
 /* =========================================================
    1. ÜHISED STIILID – kehtivad kõigil lehtedel
    ========================================================= */
@@ -26,7 +23,6 @@ body {
     font-family: var(--font-tekst);
 }
 
->>>>>>> Stashed changes
 h1 {
     color: var(--tekst-hele);
     font-family: var(--font-pealkiri);
