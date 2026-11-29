@@ -3,6 +3,7 @@
          * Allikas:
          * - Tuts+, "How to create animated snow on a website (with CSS and JavaScript)" 
          *   https://webdesign.tutsplus.com/how-to-create-animated-snow-on-a-website-with-css-and-javascript--cms-93562t
+         * (vaadatud 28.11.2026)
          */
         const helveste_arv = 100;  //Määrab lumehelveste arvu
         const sümbolid = ['❄', '❅', '❆'];  //Loob lumehelbed sümbolitega
