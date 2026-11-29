@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" href="style.css">
     <title>Sidequest</title>
 </head>
 <body>
 <div class="rühm_kast">
     <h1>Sidequesti küsitlus</h1>
     <p>Vasta järgmistele küsimustele, et aidata meil paremini mõista sinu eelistusi ja vajadusi.</p>
-</body></html>
-<form>
+<form class="kysitlus">
     <fieldset>
         <legend>1.Millises tujus sa oled?</legend>
         <label>
@@ -58,7 +57,7 @@
             e. Olen uudishimulik ja valmis uusi kohti avastama
         </label>
     </fieldset>
-    ˇ<fieldset>
+    <fieldset>
         <legend>3.Kui väga sa tahad liikuvat tegevust?</legend>
         <label>
             <input type="radio" name="pingutus" value="a">
@@ -148,7 +147,7 @@
         <label>
             <input type="radio" name="koht" value="e">
             e. Väljas
-        </label>ˇ
+        </label>
     </fieldset>
     <fieldset>
         <legend>7. Kui peaksid valima ühe supervõime tänaseks questiks, siis mis see oleks?</legend>
@@ -209,3 +208,5 @@ function arvutaTulemused() {
     document.getElementById('tulemus').innerText = soovituseTekst;
 }
 </script>
+</body>
+</html>
