@@ -45,15 +45,21 @@ function setWidth() {
 // Lisab koopiaid, kuni lint on piisavalt pikk, et ekraani serv ei jääks kunagi tühjaks
 addCopy();
 let copies = 1;
-while (
-  setWidth() > 0 &&
-  copies < 10 &&
-  setWidth() * (track.children.length / originals.length - 1) <
-    carousel.offsetWidth
-) {
-  copies++;
-  addCopy();
+function fillTrack() {
+  while (
+    setWidth() > 0 &&
+    copies < 20 &&
+    setWidth() * (track.children.length / originals.length - 1) <
+      carousel.offsetWidth
+  ) {
+    copies++;
+    addCopy();
+  }
 }
+fillTrack();
+
+// Kui akent suurendatakse (nt täisekraan), lisatakse vajadusel koopiaid juurde
+window.addEventListener("resize", fillTrack);
 
 function step(time) {
   if (lastTime === null) {

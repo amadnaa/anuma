@@ -22,7 +22,7 @@ p {
     background-color: rgb(173, 173, 232);
     border: 1px solid rgb(52, 52, 93);
     border-radius: 20px;
-    padding: 30 px;
+    padding: 30px;
     max-width: 500px;
     margin: 20px auto;
     z-index: 10;
@@ -65,36 +65,57 @@ ul {
     color: rgb(23, 0, 56);
 }
 
-.Tagasi_avalehele {
-    background-color: rgb(173, 173, 232);
-    border-radius: 5px;
-    padding: 5px;
-    max-width: 500px;
-    margin: 20px auto;
-    position: fixed;
-    bottom: 0px;
-    left: 20px;
-    z-index: 9999;
-}
-
-.Tagasi_avalehele:hover {
-    background-color: rgb(180, 126, 238);
-    color: snow;
-}
-
+/* Nupud loendi lehe alumistes nurkades – sama stiil mis avalehe nuppudel */
+.Tagasi_avalehele,
 .Testi_juurde {
-    background-color: rgb(173, 173, 232);
-    border-radius: 5px;
-    padding: 5px;
-    max-width: 500px;
-    margin: 20px auto;
     position: fixed;
-    bottom: 0px;
-    right: 20px;
-    z-index: 9999;   
+    bottom: 20px;
+    z-index: 9999;
+    border-radius: 18px;
+    padding: 14px 28px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
+.Tagasi_avalehele { left: 20px; }
+.Testi_juurde { right: 20px; }
+
+.Tagasi_avalehele:hover,
 .Testi_juurde:hover {
-    background-color: rgb(180, 126, 238);
+    transform: translateY(-2px);
+}
+
+/* Test: täidetud nupp nagu avalehe "Alusta küsitlust" */
+.Testi_juurde,
+.Testi_juurde a {
+    background-color: rgb(173, 173, 232);
+    color: rgb(23, 0, 56);
+    font-size: 1.05rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.Testi_juurde:hover,
+.Testi_juurde:hover a {
+    background-color: snow;
+}
+
+/* Tagasi avalehele: äärisega nupp nagu avalehe "Vaata listi sidequestidega" */
+.Tagasi_avalehele {
+    background-color: rgb(52, 52, 93);
+    border: 2px solid rgb(173, 173, 232);
+}
+
+.Tagasi_avalehele,
+.Tagasi_avalehele a {
+    color: rgb(173, 173, 232);
+    font-size: 1.05rem;
+    text-decoration: none;
+}
+
+.Tagasi_avalehele:hover,
+.Tagasi_avalehele:hover a {
     color: snow;
 }

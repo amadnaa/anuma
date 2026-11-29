@@ -61,11 +61,24 @@ button:focus-visible {
 
 .page {
     padding-bottom: 40px;   /* lehe laius pole enam piiratud, et tuled ja karussell ulatuksid servast servani */
+    min-height: 100vh;      /* leht on alati vähemalt ekraani kõrgune */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sisu täidab ülejäänud kõrguse ja vaba ruum jaotub elementide vahel ühtlaselt,
+   nii et suurel ekraanil ei jää kogu tühjus lehe alla */
+.page .container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
 }
 
 /* Pealkiri ja ülemine rida jäävad keskele kitsamaks */
 .title,
 .top-row {
+    width: 100%;
     max-width: 960px;
     margin-left: auto;
     margin-right: auto;
@@ -88,7 +101,7 @@ button:focus-visible {
 .title {
     color: var(--hele-lilla);
     font-style: italic;
-    font-size: 2.4rem;
+    font-size: clamp(2rem, 4.5vh, 3.4rem);   /* kasvab koos ekraani kõrgusega */
     margin-top: 16px;
     margin-bottom: 40px;
 }
@@ -107,6 +120,7 @@ button:focus-visible {
     border: 2px solid var(--hele-lilla);
     border-radius: 18px;
     padding: 28px 32px;
+    min-height: clamp(180px, 26vh, 360px);    /* kast kasvab suurel ekraanil */
 }
 
 .description-box p {
@@ -179,7 +193,7 @@ button:focus-visible {
 
 .carousel-slide {
     flex: 0 0 auto;
-    width: 280px;           /* fikseeritud laius on vajalik, et script.js saaks lindi pikkust arvutada */
+    width: clamp(240px, 38vh, 560px);   /* pildid kasvavad koos ekraani kõrgusega (min 240px, max 560px) */
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: 14px;
@@ -243,6 +257,20 @@ button:focus-visible {
 .kysitlus fieldset {
     margin: 0;          /* vahed tulevad ruudustiku "gap"-ist */
     min-width: 0;       /* ilma selleta ei lase fieldset kastil kitsamaks minna */
+    border-radius: 18px;        /* sama ümarus mis avalehe kastidel */
+    padding: 12px 20px 16px;    /* tekst ei jää ümarate nurkade vastu */
+}
+
+/* Sissejuhatav tekst küsimuste kohal (lõik vahetult enne vormi) */
+.rühm_kast p:has(+ .kysitlus) {
+    padding: 0 24px;            /* sama vahe ekraani servast mis küsimuste kastidel */
+    margin-bottom: 32px;        /* õhk teksti ja küsimuste vahel */
+}
+
+/* Testi tulemus küsimuste all */
+#tulemus {
+    padding: 0 24px;
+    margin-top: 32px;           /* õhk küsimuste ja tulemuse vahel */
 }
 
 /* Küsimus valge */
@@ -258,9 +286,52 @@ button:focus-visible {
 }
 
 /* "Valmis" nupp üle terve rea, kastide alla */
-.kysitlus button {
+/* Nuppude rida küsimuste all, üle terve ruudustiku laiuse */
+.kysitlus-nupud {
     grid-column: 1 / -1;
-    justify-self: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* Sama stiil ja animatsioon mis avalehe "Alusta küsitlust" nupul (.btn-start) */
+.kysitlus button {
+    background-color: var(--hele-lilla);
+    color: var(--tekst-tume);
+    font-family: var(--font-tekst);
+    font-size: 1.15rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 18px;
+    padding: 18px 48px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.kysitlus button:hover {
+    transform: translateY(-2px);
+    background-color: snow;
+}
+
+/* Teine nupp: sama stiil mis avalehe "Vaata listi sidequestidega" nupul (.btn-list) */
+.kysitlus-link {
+    display: inline-flex;
+    align-items: center;
+    background-color: transparent;
+    color: var(--hele-lilla);
+    border: 2px solid var(--hele-lilla);
+    border-radius: 18px;
+    padding: 16px 40px;
+    font-size: 1.15rem;
+    text-decoration: none;
+    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.kysitlus-link:hover {
+    transform: translateY(-2px);
+    background-color: rgba(173, 173, 232, 0.15);
+    color: snow;
 }
 
 /* Keskmise suurusega ekraan: 2 kasti reas */
