@@ -223,3 +223,56 @@ button:focus-visible {
         width: 200px;
     }
 }
+
+
+/* =========================================================
+   3. KÜSITLUSE LEHT (quiz.html)
+   Kõik reeglid algavad klassiga .kysitlus, mis on olemas
+   ainult quiz.html-i vormil, seega teisi lehti need ei mõjuta.
+   ========================================================= */
+
+/* Küsimuste kastid ruudustikus: 4 kasti reas.
+   7 küsimust jaotuvad nii: 4 esimeses reas, 3 teises. */
+.kysitlus {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 0 24px;
+}
+
+.kysitlus fieldset {
+    margin: 0;          /* vahed tulevad ruudustiku "gap"-ist */
+    min-width: 0;       /* ilma selleta ei lase fieldset kastil kitsamaks minna */
+}
+
+/* Küsimus valge */
+.kysitlus legend {
+    color: var(--tekst-hele);
+}
+
+/* Iga vastusevariant omaette real, pehmes lillas */
+.kysitlus label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--hele-lilla);
+}
+
+/* "Valmis" nupp üle terve rea, kastide alla */
+.kysitlus button {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+/* Keskmise suurusega ekraan: 2 kasti reas */
+@media (max-width: 1000px) {
+    .kysitlus {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Telefon: kastid üksteise all */
+@media (max-width: 600px) {
+    .kysitlus {
+        grid-template-columns: 1fr;
+    }
+}
