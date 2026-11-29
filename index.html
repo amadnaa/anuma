@@ -1,15 +1,53 @@
 <!DOCTYPE html>
 <html lang="et">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <title>Pealeht</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sidequesti generaator</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Sidequesti generaator</h1>
-    <p>Tere tulemast lehele, mis lisab ellu põnevust ja seiklusi!</p>
-    <p>
-    <a href="quiz.html">Vajuta siia, et teha test ja leida oma ülesanne</a><br>
-    <a href="sidequestid.html">Vajuta siia, et näha ülesannete nimekirja</a></p>
-</body></html>
+  <div class="page">
+
+    <!-- Decorative string lights along the top -->
+    <header class="lights">
+      <img src="lights.svg" alt="" class="lights-img">
+    </header>
+
+    <main class="container">
+
+      <h1 class="title">Sidequesti generaator</h1>
+
+      <!-- Top row: description box + action buttons -->
+      <section class="top-row">
+        <div class="description-box">
+          <p>Elu on rohkem kui loengud ja eksamid. Sidequest on väike seiklus, mis teeb tavalise päeva veidi põnevamaks: proovi uut kohvikut, jaluta tundmatus linnaosas või küpseta sõpradele kaneelisaiu. Vasta paarile küsimusele ja me leiame sulle just sinu tuju ja aja järgi sobiva ülesande.</p>
+        </div>
+
+        <div class="buttons">
+          <a href="quiz.html" class="btn btn-start">Alusta küsitlust</a>
+          <a href="sidequestid.html" class="btn btn-list">Vaata listi sidequestidega</a>
+        </div>
+      </section>
+
+      <!-- Bottom row: image carousel -->
+      <section class="carousel" aria-label="Pildikarussell">
+        <div class="carousel-track">
+          <img src="1.webp" alt="Muuseum" class="carousel-slide">
+          <img src="2.webp" alt="Pitsa" class="carousel-slide">
+          <img src="3.webp" alt="Delta" class="carousel-slide">
+          <img src="4.webp" alt="Varemed" class="carousel-slide">
+          <img src="5.webp" alt="Supilinn" class="carousel-slide">
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+        <p class="image-source">
+        Piltide allikas:
+        <a href="https://danny-cph.com/tartu-travel-guide/" target="_blank" rel="noopener noreferrer">danny-cph.com</a>
+      </p>
+</body>
+</html>

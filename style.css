@@ -1,17 +1,278 @@
-body {background-color: DarkSeaGreen;}
+/* =========================================================
+   1. ÜHISED STIILID – kehtivad kõigil lehtedel
+   ========================================================= */
+
+:root {
+    --tume-lilla: rgb(52, 52, 93);      /* lehe taust */
+    --hele-lilla: rgb(173, 173, 232);   /* kastid ja nupud */
+    --keskmine-lilla: rgb(140, 120, 220); /* äärised, aktiivne punkt */
+    --tekst-tume: rgb(23, 0, 56);       /* tekst heledal taustal */
+    --tekst-hele: snow;                 /* tekst tumedal taustal */
+    --font-pealkiri: Georgia, 'Times New Roman', Times, serif;
+    --font-tekst: Georgia, 'Times New Roman', Times, serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--tume-lilla);
+    color: var(--tekst-hele);
+    font-family: var(--font-tekst);
+}
+
 h1 {
-    color: Snow;
+    color: var(--tekst-hele);
+    font-family: var(--font-pealkiri);
+    text-align: center;
 }
 
 p {
-    color: DarkSlateGrey;
+    color: var(--tekst-hele);
 }
 
 a {
-    color: DarkSlateGrey;
+    color: var(--tekst-tume);
 }
 
 ul {
-    color: DarkSlateGrey;
+    color: var(--tekst-tume);
 }
 
+img {
+    max-width: 100%;
+}
+
+/* Nähtav fookus klaviatuuriga liikujatele */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--tekst-hele);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   2. AVALEHT (index.html)
+   Need klassid on olemas ainult index.html-is,
+   seega teisi lehti need ei mõjuta.
+   ========================================================= */
+
+.page {
+    padding-bottom: 40px;   /* lehe laius pole enam piiratud, et tuled ja karussell ulatuksid servast servani */
+}
+
+/* Pealkiri ja ülemine rida jäävad keskele kitsamaks */
+.title,
+.top-row {
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Tulede rida üleval --- */
+.lights {
+    width: 100%;
+}
+
+.lights-img {
+    display: block;
+    width: 100%;
+    height: 72px;               /* fikseeritud kõrgus hoiab pirnid sama suurena */
+    object-fit: cover;          /* lai pilt lõigatakse külgedelt, mitte ei venitata */
+    object-position: center top;
+}
+
+/* --- Pealkiri --- */
+.title {
+    color: var(--hele-lilla);
+    font-style: italic;
+    font-size: 2.4rem;
+    margin-top: 16px;
+    margin-bottom: 40px;
+}
+
+/* --- Ülemine rida: kirjelduskast + nupud --- */
+.top-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 28px;
+    margin-bottom: 56px;
+    padding: 0 24px;
+}
+
+.description-box {
+    background-color: rgba(173, 173, 232, 0.12);   /* poolläbipaistev, et kast ei oleks liiga raske */
+    border: 2px solid var(--hele-lilla);
+    border-radius: 18px;
+    padding: 28px 32px;
+}
+
+.description-box p {
+    color: var(--tekst-hele);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    padding: 22px 24px;
+    font-size: 1.15rem;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Põhinupp: täidetud, et see torkaks esimesena silma */
+.btn-start {
+    background-color: var(--hele-lilla);
+    color: var(--tekst-tume);
+    font-weight: bold;
+}
+
+.btn-start:hover {
+    background-color: snow;
+}
+
+/* Teine nupp: ainult ääris, vähem silmatorkav */
+.btn-list {
+    background-color: transparent;
+    color: var(--hele-lilla);
+    border: 2px solid var(--hele-lilla);
+}
+
+.btn-list:hover {
+    background-color: rgba(173, 173, 232, 0.15);
+    color: snow;
+}
+
+/* --- Pildikarussell (sujuvalt liikuv lint) --- */
+.carousel {
+    overflow: hidden;       /* peidab ekraanist välja jäävad pildid */
+    /* pildid hajuvad servades tasapisi tausta sisse */
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    width: max-content;     /* lint on nii lai kui kõik pildid kokku */
+    will-change: transform;
+}
+
+.carousel-slide {
+    flex: 0 0 auto;
+    width: 280px;           /* fikseeritud laius on vajalik, et script.js saaks lindi pikkust arvutada */
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+/* --- Piltide allikas karusselli all --- */
+.image-source {
+    max-width: 960px;
+    margin: 20px auto 0;
+    padding: 0 24px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--hele-lilla);
+    opacity: 0.75;
+}
+
+.image-source a {
+    color: var(--hele-lilla);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(173, 173, 232, 0.4);
+    overflow-wrap: anywhere;    /* pikk link murdub telefonis ilusti */
+}
+
+.image-source a:hover {
+    color: snow;
+    border-bottom-color: snow;
+}
+
+/* --- Väiksemad ekraanid --- */
+@media (max-width: 700px) {
+    .top-row {
+        grid-template-columns: 1fr;
+    }
+
+
+    .title {
+        font-size: 1.6rem;
+    }
+
+    .carousel-slide {
+        width: 200px;
+    }
+}
+
+
+/* =========================================================
+   3. KÜSITLUSE LEHT (quiz.html)
+   Kõik reeglid algavad klassiga .kysitlus, mis on olemas
+   ainult quiz.html-i vormil, seega teisi lehti need ei mõjuta.
+   ========================================================= */
+
+/* Küsimuste kastid ruudustikus: 4 kasti reas.
+   7 küsimust jaotuvad nii: 4 esimeses reas, 3 teises. */
+.kysitlus {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 0 24px;
+}
+
+.kysitlus fieldset {
+    margin: 0;          /* vahed tulevad ruudustiku "gap"-ist */
+    min-width: 0;       /* ilma selleta ei lase fieldset kastil kitsamaks minna */
+}
+
+/* Küsimus valge */
+.kysitlus legend {
+    color: var(--tekst-hele);
+}
+
+/* Iga vastusevariant omaette real, pehmes lillas */
+.kysitlus label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--hele-lilla);
+}
+
+/* "Valmis" nupp üle terve rea, kastide alla */
+.kysitlus button {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+/* Keskmise suurusega ekraan: 2 kasti reas */
+@media (max-width: 1000px) {
+    .kysitlus {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Telefon: kastid üksteise all */
+@media (max-width: 600px) {
+    .kysitlus {
+        grid-template-columns: 1fr;
+    }
+}
