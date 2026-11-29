@@ -1,17 +1,14 @@
 /*
- * Sujuvalt liikuv pildikarussell (lõputu lint)
  *
  * Allikad:
  * - Tuts+, "How to create infinite text scrolling in HTML, CSS, and JavaScript"
  *   https://code.tutsplus.com/infinite-text-scrolling-in-html-css-and-javascript--cms-109170t
- *   Põhimõte: sisu kopeeritakse JavaScriptiga, et liikumine saaks
- *   katkestuseta otsast peale alata.
+ *   sisu kopeeritakse JavaScriptiga, et liikumine saaks katkestuseta otsast peale alata.
  * - CSS Script, "Smooth, Infinite Scrolling Marquees in Vanilla JavaScript – marquee6k"
  *   https://www.cssscript.com/smooth-infinite-scrolling-marquee/
- *   Põhimõte: animatsioon käib requestAnimationFrame'iga, et see oleks sujuv.
+ *   requestAnimationFrame animatsioon.
  * (vaadatud 28.11.2026)
  *
- * Kood on kirjutatud nende põhimõtete järgi ja kohandatud selle lehe jaoks.
  */
 
 const SPEED = 40; // liikumise kiirus pikslites sekundis (suurem = kiirem)
